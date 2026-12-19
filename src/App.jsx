@@ -1,43 +1,48 @@
-import React, { useState, useEffect } from 'react';
-import Loader from "./components/Loader";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import WorkExperience from "./components/WorkExperience";
-import Tools from "./components/Tools";
-import Project from "./components/Project";
-import Contact from "./components/Contact";
-import Footer from './components/Footer';
+import { useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import Footer from '@/components/layout/Footer';
+import Navbar from '@/components/layout/Navbar';
+import About from '@/components/sections/About';
+import Contact from '@/components/sections/Contact';
+import Hero from '@/components/sections/Hero';
+import Projects from '@/components/sections/Projects';
+import Tools from '@/components/sections/Tools';
+import WorkExperience from '@/components/sections/WorkExperience';
+import Loader from '@/components/ui/Loader';
 
+const LOADER_DURATION_MS = 1000;
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simulasi waktu loading
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000); // 2 detik
+    }, LOADER_DURATION_MS);
 
     return () => clearTimeout(timer);
   }, []);
 
-  if (isLoading) {
-    return <Loader />;
-  }
-
   return (
-    <div className="bg-indigo-950 font-preahvihear p-0 m-0">
-      <Navbar />
-      <Hero />
-      <About />
-      <WorkExperience />
-      <Tools />
-      <Project />
-      <Contact />
-      <Footer />
+    <div className="min-h-screen bg-indigo-950 font-preahvihear text-white">
+      <AnimatePresence>{isLoading && <Loader />}</AnimatePresence>
+
+      {!isLoading && (
+        <>
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <WorkExperience />
+            <Tools />
+            <Projects />
+            <Contact />
+          </main>
+          <Footer />
+        </>
+      )}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
